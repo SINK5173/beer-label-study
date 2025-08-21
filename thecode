@@ -1,0 +1,88 @@
+// You just need to copy and paste the whole code into p5.js and get the appropriet images in 
+//the image thing is admitadly a ballache tho but p5.js is just on the web
+
+// your gonna have to put your own images into p5.js, mabey i figure out how to put mine on this repository but idk how that works lol
+// best if resized to theyre all 500/700pxlz :) otherwise you need to change the rect_width and rect_height
+
+//setup
+function preload() {
+  front = loadImage("front.jpg");
+  back2 = loadImage("back2.jpg");
+  beerbottle = loadImage("beerbottle.jpg");
+}
+
+let rect_width = 500;
+let rect_height = 700;
+
+function setup() {
+  createCanvas(rect_width, rect_height);
+}
+
+let fold_point = 0;
+function draw() {
+  background(200);
+  // fold loop
+
+  fold_point++;
+  if (fold_point == rect_height / 2) {
+    noLoop();
+  }
+
+  // getting correct points
+  let top_rect_height = fold_point;
+  let bottom_rect_height = rect_height - 2 * fold_point;
+
+  let folded_height = top_rect_height + bottom_rect_height;
+
+  let vert_line_x_coord = (fold_point * rect_width) / folded_height;
+
+  //image showing
+  //image(img, cornerx, corneryy, dWidth, dHeight, sx, sy, [sWidth], [sHeight])
+  image(beerbottle, 0, 0, 500, 700);
+
+  image(
+    front,
+    0,
+    fold_point,
+    rect_width,
+    rect_height - fold_point,
+    0,
+    fold_point,
+    rect_width,
+    rect_height - fold_point
+  );
+
+  image(
+    back2,
+    0,
+    fold_point,
+    rect_width,
+    fold_point,
+    0,
+    rect_height - fold_point,
+    rect_width,
+    fold_point
+  );
+
+  fill(255, 200, 200, 150);
+  noStroke();
+  rect(0, top_rect_height + fold_point, vert_line_x_coord, bottom_rect_height);
+  rect(
+    vert_line_x_coord,
+    fold_point,
+    rect_width - vert_line_x_coord,
+    top_rect_height
+  );
+  //need the curve now please
+  let i;
+  for (i = 0; i < fold_point; i++) {
+    let top_rect_height = i;
+    let bottom_rect_height = rect_height - 2 * i;
+    let folded_height = top_rect_height + bottom_rect_height;
+    let vert_line_x_coord = (i * rect_width) / folded_height;
+
+    stroke("red");
+    strokeWeight(3);
+    point(vert_line_x_coord, i * 2);
+  }
+}
